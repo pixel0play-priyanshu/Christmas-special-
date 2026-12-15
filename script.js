@@ -1,8 +1,9 @@
 /* =========================================================
-   A Little December Magic — Cinematic 3D WebGL + GSAP Engine
+   A Little December Magic — Multi-scene 3D WebGL Engine
    ========================================================= */
 
 const slides = [...document.querySelectorAll('.slide')];
+const sceneSlugs = slides.map(slide => slide.dataset.scene);
 const dots = [...document.querySelectorAll('.dot')];
 const currentNo = document.getElementById('currentNo');
 const sceneCounter = document.querySelector('.scene-counter');
@@ -15,17 +16,20 @@ const musicLabel = document.getElementById('musicLabel');
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let current = 0;
+const params = new URLSearchParams(location.search);
+const requestedScene = sceneSlugs.indexOf(params.get('scene'));
+let current = requestedScene < 0 ? 0 : requestedScene;
 let busy = false;
 let stage3D = null;
 
 // Personalize greeting via ?to=Name
-const params = new URLSearchParams(location.search);
 const recipient = params.get('to');
 if (recipient) {
   const safeName = recipient.trim().slice(0, 32);
   if (safeName) document.getElementById('friendName').textContent = safeName;
 }
+
+slides.forEach((slide, index) => slide.classList.toggle('active', index === current));
 
 function setTheme(index) {
   const isNewYear = index >= 3;
@@ -36,91 +40,53 @@ function setTheme(index) {
   if (stage3D) stage3D.setTheme(isNewYear);
 }
 
-function showSlide(next, direction = 1) {
+function updateSceneChrome(index) {
+  document.body.dataset.scene = sceneSlugs[index];
+  const heading = slides[index].querySelector('h1, h2').textContent.trim();
+  document.title = `${heading} | A Little December Magic`;
+  currentNo.textContent = String(index + 1).padStart(2, '0');
+  sceneCounter.setAttribute('aria-label', `Scene ${index + 1} of ${slides.length}`);
+  progressFill.style.width = `${((index + 1) / slides.length) * 100}%`;
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === index);
+    if (i === index) dot.setAttribute('aria-current', 'step');
+    else dot.removeAttribute('aria-current');
+  });
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === slides.length - 1;
+}
+
+updateSceneChrome(current);
+setTheme(current);
+
+function showSlide(next) {
   if (busy || next < 0 || next >= slides.length || next === current) return;
   busy = true;
-
-  const old = slides[current];
-  const incoming = slides[next];
-  const oldIndex = current;
-  current = next;
-
-  setTheme(current);
-  currentNo.textContent = String(current + 1).padStart(2, '0');
-  sceneCounter.setAttribute('aria-label', `Slide ${current + 1} of ${slides.length}`);
-  progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-  dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
-  prevBtn.disabled = current === 0;
-  nextBtn.disabled = current === slides.length - 1;
-
-  if (stage3D) stage3D.transitionTo(oldIndex, current, direction);
-
-  if (window.gsap && !reducedMotion) {
-    const outTargets = old.querySelectorAll('.eyebrow, h1, h2, .lead, .message, .signature, .primary-btn, .text-btn');
-    const inTargets = incoming.querySelectorAll('.eyebrow, h1, h2, .lead, .message, .signature, .primary-btn, .text-btn');
-
-    gsap.killTweensOf([old, incoming, ...outTargets, ...inTargets]);
-    gsap.set(incoming, { autoAlpha: 1, x: direction * 54, y: 0, z: 0, scale: 0.985 });
-    gsap.set(inTargets, { y: 24, opacity: 0, filter: 'blur(8px)' });
-
-    gsap.timeline({
-      defaults: { overwrite: 'auto' },
-      onComplete: () => {
-        incoming.classList.add('active');
-        gsap.set(incoming, { clearProps: 'transform' });
-        if (stage3D) stage3D.syncAnchor();
-        busy = false;
-      }
-    })
-      .to(old, {
-        autoAlpha: 0,
-        x: direction * -54,
-        scale: 0.985,
-        duration: 0.56,
-        ease: 'power3.inOut',
-        onComplete: () => old.classList.remove('active')
-      }, 0)
-      .to(incoming, {
-        x: 0,
-        scale: 1,
-        duration: 0.88,
-        ease: 'power4.out'
-      }, 0.04)
-      .to(inTargets, {
-        y: 0,
-        opacity: 1,
-        filter: 'blur(0px)',
-        duration: 0.76,
-        stagger: 0.07,
-        ease: 'power3.out',
-        clearProps: 'filter'
-      }, 0.14);
-  } else {
-    old.classList.remove('active');
-    incoming.classList.add('active');
-    if (stage3D) stage3D.syncAnchor();
-    busy = false;
-  }
+  const url = new URL(location.href);
+  if (next === 0) url.searchParams.delete('scene');
+  else url.searchParams.set('scene', sceneSlugs[next]);
+  document.body.classList.add('leaving');
+  window.setTimeout(() => location.assign(url), reducedMotion ? 0 : 260);
 }
 
 // Controls
 document.querySelectorAll('.next-btn').forEach(btn =>
-  btn.addEventListener('click', () => showSlide(current + 1, 1))
+  btn.addEventListener('click', () => showSlide(current + 1))
 );
 document.querySelectorAll('.replay-btn').forEach(btn =>
   btn.addEventListener('click', () => {
-    if (current !== 0) showSlide(0, -1);
+    if (current !== 0) showSlide(0);
   })
 );
-prevBtn.addEventListener('click', () => showSlide(current - 1, -1));
-nextBtn.addEventListener('click', () => showSlide(current + 1, 1));
+prevBtn.addEventListener('click', () => showSlide(current - 1));
+nextBtn.addEventListener('click', () => showSlide(current + 1));
 dots.forEach((dot, i) =>
-  dot.addEventListener('click', () => showSlide(i, i > current ? 1 : -1))
+  dot.addEventListener('click', () => showSlide(i))
 );
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') showSlide(current + 1, 1);
-  if (e.key === 'ArrowLeft') showSlide(current - 1, -1);
+  if (e.key === 'ArrowRight') showSlide(current + 1);
+  if (e.key === 'ArrowLeft') showSlide(current - 1);
 });
 
 // Music toggle with animated visualizer state
@@ -155,7 +121,7 @@ document.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - touchStartX;
   const dy = e.changedTouches[0].clientY - touchStartY;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-    showSlide(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    showSlide(current + (dx < 0 ? 1 : -1));
   }
 }, { passive: true });
 
@@ -310,7 +276,7 @@ function init3DStage() {
   }
 
   // Depth-of-field snow and stardust shader
-  const SNOW_COUNT = 850;
+  const SNOW_COUNT = window.innerWidth < 700 ? 360 : 680;
   const snowGeo = new THREE.BufferGeometry();
   const sPos = new Float32Array(SNOW_COUNT * 3);
   const sScale = new Float32Array(SNOW_COUNT);
@@ -389,7 +355,7 @@ function init3DStage() {
   scene.add(new THREE.Points(snowGeo, snowShader));
 
   // Interactive sparkle bursts and fireworks
-  const MAX_SPARKS = 600;
+  const MAX_SPARKS = window.innerWidth < 700 ? 120 : 280;
   const sparkPos = new Float32Array(MAX_SPARKS * 3);
   const sparkCol = new Float32Array(MAX_SPARKS * 3);
   const sparkVel = [];
@@ -523,7 +489,7 @@ function init3DStage() {
     moon.position.set(0.48, 0.62, -0.25);
     g.add(moon);
 
-    const innerSnowCount = 150;
+    const innerSnowCount = window.innerWidth < 700 ? 72 : 150;
     const iPos = new Float32Array(innerSnowCount * 3);
     const iData = [];
     for (let i = 0; i < innerSnowCount; i++) {
@@ -882,17 +848,18 @@ function init3DStage() {
     return g;
   }
 
-  dioramas.push(
-    buildSnowGlobeDiorama(),
-    buildTreeDiorama(),
-    buildLetterDiorama(),
-    buildNewYearDiorama(),
-    buildFinaleDiorama()
-  );
-  dioramas.forEach((d, idx) => {
-    d.visible = idx === 0;
-    anchorGroup.add(d);
-  });
+  const buildDiorama = [
+    buildSnowGlobeDiorama,
+    buildTreeDiorama,
+    buildLetterDiorama,
+    buildNewYearDiorama,
+    buildFinaleDiorama
+  ];
+  dioramas[current] = buildDiorama[current]();
+  dioramas[current].visible = true;
+  dioramas[current].scale.setScalar(0.82);
+  anchorGroup.add(dioramas[current]);
+  const activeDiorama = dioramas[current];
 
   function syncAnchor() {
     const activeSlide = slides[current];
@@ -947,54 +914,13 @@ function init3DStage() {
     const targetVal = isNewYear ? 1 : 0;
     const targetRim = isNewYear ? new THREE.Color(0x88b4ff) : new THREE.Color(0xf6b0cd);
     const targetAccent = isNewYear ? new THREE.Color(0x84acff) : new THREE.Color(0xffb4cf);
-    if (window.gsap && !reducedMotion) {
-      gsap.to(snowUniforms.uNewYear, { value: targetVal, duration: 1.2, ease: 'power2.inOut' });
-      gsap.to(rimLight.color, { r: targetRim.r, g: targetRim.g, b: targetRim.b, duration: 1.2 });
-      gsap.to(accentLight.color, { r: targetAccent.r, g: targetAccent.g, b: targetAccent.b, duration: 1.2 });
-    } else {
-      snowUniforms.uNewYear.value = targetVal;
-      rimLight.color.copy(targetRim);
-      accentLight.color.copy(targetAccent);
-    }
-  }
-
-  function transitionTo(oldIndex, newIndex, direction) {
-    const outD = dioramas[oldIndex];
-    const inD = dioramas[newIndex];
-    if (!outD || !inD) return;
-    if (window.gsap && !reducedMotion) {
-      gsap.killTweensOf([outD.position, outD.rotation, outD.scale, inD.position, inD.rotation, inD.scale]);
-      inD.visible = true;
-      inD.position.set(direction * 4.5, 0, -2.8);
-      inD.rotation.set(0, direction * -0.9, 0);
-      inD.scale.setScalar(0.35);
-      gsap.to(outD.position, {
-        x: direction * -4.2, z: -2.4, duration: 0.68, ease: 'power3.inOut'
-      });
-      gsap.to(outD.rotation, { y: direction * 0.85, duration: 0.68, ease: 'power3.inOut' });
-      gsap.to(outD.scale, {
-        x: 0.25, y: 0.25, z: 0.25, duration: 0.68, ease: 'power3.inOut',
-        onComplete: () => {
-          outD.visible = false;
-          outD.position.set(0, 0, 0);
-          outD.rotation.set(0, 0, 0);
-          outD.scale.setScalar(1);
-        }
-      });
-      gsap.to(inD.position, {
-        x: 0, z: 0, duration: 0.95, delay: 0.1, ease: 'power4.out'
-      });
-      gsap.to(inD.rotation, { y: 0, duration: 1.0, delay: 0.1, ease: 'power3.out' });
-      gsap.to(inD.scale, {
-        x: 1, y: 1, z: 1, duration: 0.95, delay: 0.1, ease: 'power4.out'
-      });
-    } else {
-      outD.visible = false;
-      inD.visible = true;
-    }
+    snowUniforms.uNewYear.value = targetVal;
+    rimLight.color.copy(targetRim);
+    accentLight.color.copy(targetAccent);
   }
 
   let elapsed = 0;
+  let sceneEnter = 0;
   let lastFrameTime = performance.now();
   let animationFrame = 0;
   function animate() {
@@ -1003,7 +929,10 @@ function init3DStage() {
     const delta = Math.min((now - lastFrameTime) / 1000, 0.05);
     lastFrameTime = now;
     if (!reducedMotion) elapsed += delta;
+    if (!reducedMotion) sceneEnter = Math.min(1, sceneEnter + delta / 1.15);
     const t = elapsed;
+    const introEase = 1 - Math.pow(1 - sceneEnter, 3);
+    activeDiorama.scale.setScalar(reducedMotion ? 1 : 0.82 + introEase * 0.18);
     snowUniforms.uTime.value = t;
     pointer.x += (pointer.targetX - pointer.x) * 0.06;
     pointer.y += (pointer.targetY - pointer.y) * 0.06;
@@ -1049,24 +978,55 @@ function init3DStage() {
   });
   animate();
 
-  return { setTheme: set3DTheme, transitionTo, syncAnchor };
+  function dispose() {
+    cancelAnimationFrame(animationFrame);
+    renderer.dispose();
+    renderer.forceContextLoss();
+  }
+
+  return { setTheme: set3DTheme, syncAnchor, dispose };
 }
 
-stage3D = init3DStage();
+let pageUnloading = false;
+window.addEventListener('pagehide', () => {
+  pageUnloading = true;
+  if (stage3D) stage3D.dispose();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) location.reload();
+});
 
-if (window.gsap && !reducedMotion) {
-  const firstCopy = document.querySelector('.slide.active .slide-copy');
-  gsap.fromTo(firstCopy.children,
-    { y: 24, autoAlpha: 0, filter: 'blur(9px)' },
-    {
-      y: 0,
-      autoAlpha: 1,
-      filter: 'blur(0px)',
-      duration: 0.9,
-      stagger: 0.11,
-      delay: 0.18,
-      ease: 'power3.out',
-      clearProps: 'filter,transform'
-    }
-  );
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error(`Unable to load ${src}`));
+    document.head.append(script);
+  });
+}
+
+function start3DStage() {
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')
+    .then(() => {
+      if (pageUnloading) return;
+      stage3D = init3DStage();
+      document.body.classList.remove('is-loading-3d');
+      if (stage3D) {
+        stage3D.setTheme(current >= 3);
+        stage3D.syncAnchor();
+      }
+    })
+    .catch(error => {
+      document.body.classList.remove('is-loading-3d');
+      document.body.classList.add('no-webgl');
+      console.warn('Using the CSS fallback because the 3D scene could not load.', error);
+    });
+}
+
+if ('requestIdleCallback' in window) {
+  window.requestIdleCallback(start3DStage, { timeout: 1400 });
+} else {
+  window.setTimeout(start3DStage, 250);
 }

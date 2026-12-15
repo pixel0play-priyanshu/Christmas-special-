@@ -1,13 +1,13 @@
 # A Little December Magic
 
-A cinematic, mobile-friendly 3D WebGL Christmas + New Year greeting slideshow made with HTML, CSS, Three.js, and GSAP.
+A mobile-friendly Christmas + New Year experience with a dedicated link for each scene, procedural Three.js dioramas, and a lightweight CSS fallback.
 
 ## Personalize a link
-After publishing to GitHub Pages, share a link like:
+After publishing to GitHub Pages, share the welcome page or link directly to a chapter:
 
 `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/?to=Riya`
 
-The name in the opening slide changes automatically. The wishes remain universal and warm.
+`?scene=christmas`, `?scene=letter`, `?scene=new-year`, and `?scene=finale` open the other chapters. Add `&to=Riya` to personalize any link. Each chapter builds only its own 3D diorama, and the Three.js renderer loads after the first paint.
 
 ## Add Snowman
 1. Obtain your own authorized copy of the song.
@@ -26,7 +26,7 @@ The song is not included in this project.
 6. Wait for the Pages URL to appear.
 
 ## Notes
-- **Three.js (r128)** and **GSAP** are loaded from cdnjs for real-time 3D dioramas, depth-of-field snow shaders, 3D fireworks, and smooth transitions. A graceful fallback orb is included if WebGL or the CDN is unavailable.
+- Three.js (r128) is loaded from cdnjs on idle for the active scene only. CSS snowfall, a CSS-built fallback sculpture, and native page transitions keep the greeting usable without WebGL.
 - All 3D sculptures (crystal snow globe, tree & gifts, wax-sealed letter, extruded 2027, and celestial armillary orb) are generated procedurally in code—no large 3D model downloads are required.
 - Google Fonts are loaded online; system fallbacks are included.
 - Test the published link on a phone before sharing.
