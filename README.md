@@ -1,19 +1,19 @@
 # A Little December Magic
 
-A mobile-friendly Christmas + New Year experience with a dedicated link for each scene, procedural Three.js dioramas, and a lightweight CSS fallback.
+A mobile-friendly Christmas + New Year greeting told through lightweight, layered CSS paper-cut illustrations. Each chapter has its own shareable link; the 2D layers use shadows, perspective, and gentle motion for depth without WebGL.
 
 ## Personalize a link
 After publishing to GitHub Pages, share the welcome page or link directly to a chapter:
 
 `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/?to=Riya`
 
-`?scene=christmas`, `?scene=letter`, `?scene=new-year`, and `?scene=finale` open the other chapters. Add `&to=Riya` to personalize any link. Each chapter builds only its own 3D diorama, and the Three.js renderer loads after the first paint.
+`?scene=christmas`, `?scene=letter`, `?scene=new-year`, and `?scene=finale` open the other chapters. Add `&to=Riya` to personalize any link. Chapter navigation updates in place, so the music continues between scenes.
 
 ## Add Snowman
 1. Obtain your own authorized copy of the song.
 2. Put the audio file in `assets/`.
 3. Name it `snowman.mp3`.
-4. The music button will play/pause it after the visitor taps it. Browsers generally block autoplay until a user interaction.
+4. The page attempts autoplay when opened. Browsers may block audible autoplay until the visitor interacts; the music button and first gesture retry playback.
 
 The song is not included in this project.
 
@@ -26,7 +26,6 @@ The song is not included in this project.
 6. Wait for the Pages URL to appear.
 
 ## Notes
-- Three.js (r128) is loaded from cdnjs on idle for the active scene only. CSS snowfall, a CSS-built fallback sculpture, and native page transitions keep the greeting usable without WebGL.
-- All 3D sculptures (crystal snow globe, tree & gifts, wax-sealed letter, extruded 2027, and celestial armillary orb) are generated procedurally in code—no large 3D model downloads are required.
+- No WebGL or animation library is required. The illustrations are built from CSS layers; snow, lights, and parallax are kept deliberately subtle for phones.
 - Google Fonts are loaded online; system fallbacks are included.
 - Test the published link on a phone before sharing.

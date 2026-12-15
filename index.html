@@ -12,7 +12,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="is-loading-3d">
+<body>
   <!-- Layered hardware-accelerated atmospheric backdrops -->
   <div class="bg-layer bg-christmas" aria-hidden="true"></div>
   <div class="bg-layer bg-newyear" aria-hidden="true"></div>
@@ -21,12 +21,8 @@
   <div class="snowfall" aria-hidden="true"></div>
   <div class="festive-lights" aria-hidden="true"></div>
 
-  <!-- Real-time 3D WebGL Canvas -->
-  <canvas id="magicCanvas" aria-hidden="true"></canvas>
-
-  <!-- Cinematic post-overlays -->
+  <!-- Cinematic paper-cut backdrop -->
   <div class="cinema-vignette" aria-hidden="true"></div>
-  <div class="film-grain" aria-hidden="true"></div>
 
   <header class="topbar">
     <div class="brand">
@@ -52,7 +48,18 @@
     </div>
 
     <section class="slide active" data-scene="welcome" data-theme="christmas" aria-label="Welcome">
-      <div class="hero-stage-spacer" aria-hidden="true"><div class="fallback-orb"></div></div>
+      <div class="hero-stage-spacer" aria-hidden="true">
+        <div class="scene-art art-globe">
+          <div class="snowglobe">
+            <span class="globe-moon"></span><span class="globe-house"><i></i></span>
+            <span class="globe-tree tree-left"></span><span class="globe-tree tree-right"></span>
+            <span class="globe-snow snow-a"></span><span class="globe-snow snow-b"></span>
+            <span class="globe-snow snow-c"></span><span class="globe-shine"></span>
+          </div>
+          <div class="globe-neck"></div><div class="globe-base"><i></i><i></i><i></i></div>
+          <span class="orbit-star star-one">✦</span><span class="orbit-star star-two">✧</span>
+        </div>
+      </div>
       <div class="slide-copy">
         <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
         <h1>Hey, <em id="friendName">you</em>.</h1>
@@ -62,7 +69,17 @@
     </section>
 
     <section class="slide" data-scene="christmas" data-theme="christmas" aria-label="Christmas wishes">
-      <div class="hero-stage-spacer" aria-hidden="true"><div class="fallback-orb"></div></div>
+      <div class="hero-stage-spacer" aria-hidden="true">
+        <div class="scene-art art-tree">
+          <span class="tree-star">✦</span>
+          <div class="christmas-tree"><i class="tree-tier tier-one"></i><i class="tree-tier tier-two"></i><i class="tree-tier tier-three"></i><i class="tree-tier tier-four"></i>
+            <b class="tree-bauble bauble-one"></b><b class="tree-bauble bauble-two"></b><b class="tree-bauble bauble-three"></b><b class="tree-bauble bauble-four"></b><b class="tree-bauble bauble-five"></b>
+            <i class="tree-trunk"></i>
+          </div>
+          <div class="tree-gift gift-red"><i></i></div><div class="tree-gift gift-gold"><i></i></div><div class="tree-gift gift-green"><i></i></div>
+          <span class="tree-shadow"></span>
+        </div>
+      </div>
       <div class="slide-copy">
         <p class="eyebrow">A SEASON FULL OF WONDER</p>
         <h2>Merry Christmas<span class="accent-dot">.</span></h2>
@@ -72,7 +89,13 @@
     </section>
 
     <section class="slide" data-scene="letter" data-theme="christmas" aria-label="A little personal note">
-      <div class="hero-stage-spacer" aria-hidden="true"><div class="fallback-orb"></div></div>
+      <div class="hero-stage-spacer" aria-hidden="true">
+        <div class="scene-art art-letter">
+          <div class="letter-card"><i></i><i></i><i></i><span>with love</span></div>
+          <div class="envelope"><i class="envelope-flap"></i><i class="envelope-fold fold-left"></i><i class="envelope-fold fold-right"></i></div>
+          <span class="wax-seal">♡</span><span class="letter-sparkle sparkle-one">✧</span><span class="letter-sparkle sparkle-two">✦</span>
+        </div>
+      </div>
       <div class="slide-copy">
         <p class="eyebrow">BEFORE THE YEAR ENDS</p>
         <h2>Just a little note<span class="accent-dot">.</span></h2>
@@ -82,7 +105,14 @@
     </section>
 
     <section class="slide" data-scene="new-year" data-theme="newyear" aria-label="New Year wishes">
-      <div class="hero-stage-spacer" aria-hidden="true"><div class="fallback-orb"></div></div>
+      <div class="hero-stage-spacer" aria-hidden="true">
+        <div class="scene-art art-year">
+          <span class="year-halo"></span><span class="year-number">2027</span>
+          <div class="firework firework-one"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="firework firework-two"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="year-spark spark-one">✦</span><span class="year-spark spark-two">✧</span><span class="year-spark spark-three">✦</span>
+        </div>
+      </div>
       <div class="slide-copy">
         <p class="eyebrow">A NEW CHAPTER BEGINS</p>
         <h2>Hello, 2027<span class="accent-dot">.</span></h2>
@@ -92,7 +122,14 @@
     </section>
 
     <section class="slide" data-scene="finale" data-theme="newyear" aria-label="Final wishes">
-      <div class="hero-stage-spacer" aria-hidden="true"><div class="fallback-orb"></div></div>
+      <div class="hero-stage-spacer" aria-hidden="true">
+        <div class="scene-art art-wish">
+          <div class="wish-orb"><span>✦</span></div>
+          <i class="armillary ring-one"></i><i class="armillary ring-two"></i><i class="armillary ring-three"></i>
+          <span class="wish-star wish-star-one">✧</span><span class="wish-star wish-star-two">✦</span>
+          <span class="wish-star wish-star-three">✧</span><span class="wish-star wish-star-four">✦</span>
+        </div>
+      </div>
       <div class="slide-copy">
         <p class="eyebrow">A LITTLE WISH, FROM ME TO YOU</p>
         <h2>Keep shining<span class="accent-dot">.</span></h2>
@@ -117,7 +154,7 @@
   </main>
 
   <footer><span>Made with a little extra magic</span><i aria-hidden="true"></i><span>Priyanshu</span></footer>
-  <audio id="bgMusic" src="assets/snowman.mp3" preload="none" loop></audio>
+  <audio id="bgMusic" src="assets/snowman.mp3" preload="auto" autoplay loop></audio>
 
   <script src="script.js"></script>
 </body>
