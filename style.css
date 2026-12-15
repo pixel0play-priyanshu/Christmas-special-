@@ -1868,3 +1868,110 @@ body.leaving .stage {
       animation: none !important;
     }
   }
+
+  /* Snow drifts in front of every chapter; the controls float without a bar. */
+  .snowfall {
+    z-index: 8;
+    opacity: 0.46;
+  }
+
+  .snowfall::before,
+  .snowfall::after {
+    inset: -18% -8% 0;
+    background-size: 109px 109px, 177px 177px, 73px 73px;
+  }
+
+  .snowfall::before {
+    animation-duration: 18s;
+  }
+
+  .snowfall::after {
+    animation-duration: 27s;
+  }
+
+  .chapter-controls {
+    position: fixed;
+    z-index: 12;
+    right: max(24px, env(safe-area-inset-right));
+    bottom: max(30px, env(safe-area-inset-bottom));
+    left: max(24px, env(safe-area-inset-left));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .chapter-arrow {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255, 236, 224, 0.28);
+    border-radius: 50%;
+    color: rgba(255, 248, 239, 0.9);
+    background: rgba(23, 35, 29, 0.72);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font: 20px/1 'DM Sans', sans-serif;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.3s var(--ease-out), opacity 0.25s ease, background 0.25s ease;
+  }
+
+  .chapter-arrow:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.05);
+    background: rgba(44, 67, 52, 0.88);
+  }
+
+  .chapter-arrow:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+
+  .chapter-arrow:focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 4px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    .snowfall {
+      opacity: 0.38;
+    }
+
+    .chapter-controls {
+      right: 16px;
+      bottom: max(28px, calc(18px + env(safe-area-inset-bottom)));
+      left: 16px;
+    }
+
+    .chapter-arrow {
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+    }
+
+    .scene-counter {
+      bottom: max(82px, calc(72px + env(safe-area-inset-bottom)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snowfall::before,
+    .snowfall::after {
+      animation: none;
+    }
+  }

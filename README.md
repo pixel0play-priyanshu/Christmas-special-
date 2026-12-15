@@ -11,9 +11,8 @@ After publishing to GitHub Pages, share the welcome page or link directly to a c
 
 ## Add Snowman
 1. Obtain your own authorized copy of the song.
-2. Put the audio file in `assets/`.
-3. Name it `snowman.mp3`.
-4. The page attempts autoplay when opened. Browsers may block audible autoplay until the visitor interacts; the music button and first gesture retry playback.
+2. Save it as `assets/music.snowman.mp3`.
+3. The page attempts autoplay when opened. Browsers may block audible autoplay until the visitor interacts; the music button and first gesture retry playback.
 
 The song is not included in this project.
 

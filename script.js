@@ -1,10 +1,8 @@
 /* A Little December Magic — lightweight paper-cut scenes */
 const slides = [...document.querySelectorAll('.slide')];
 const sceneSlugs = slides.map(slide => slide.dataset.scene);
-const dots = [...document.querySelectorAll('.dot')];
 const currentNo = document.getElementById('currentNo');
 const sceneCounter = document.querySelector('.scene-counter');
-const progressFill = document.getElementById('progressFill');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const music = document.getElementById('bgMusic');
@@ -70,12 +68,6 @@ function syncSceneChrome() {
   document.title = `${heading} | A Little December Magic`;
   currentNo.textContent = String(current + 1).padStart(2, '0');
   sceneCounter.setAttribute('aria-label', `Scene ${current + 1} of ${slides.length}`);
-  progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-  dots.forEach((dot, i) => {
-    dot.classList.toggle('active', i === current);
-    if (i === current) dot.setAttribute('aria-current', 'step');
-    else dot.removeAttribute('aria-current');
-  });
   prevBtn.disabled = current === 0;
   nextBtn.disabled = current === slides.length - 1;
 }
@@ -94,7 +86,6 @@ document.querySelectorAll('.next-btn').forEach(button => {
 document.querySelector('.replay-btn').addEventListener('click', () => goTo(0));
 prevBtn.addEventListener('click', () => goTo(current - 1));
 nextBtn.addEventListener('click', () => goTo(current + 1));
-dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)));
 
 document.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') goTo(current + 1);
@@ -143,7 +134,7 @@ function setMusicState(state) {
   } else if (state === 'missing') {
     musicLabel.textContent = 'Add song file';
     musicToggle.setAttribute('aria-label', 'Add the song file to enable music');
-    musicToggle.title = 'Add an authorized MP3 at assets/snowman.mp3';
+    musicToggle.title = 'Add an authorized MP3 at assets/music.snowman.mp3';
   } else {
     musicLabel.textContent = 'Play music';
     musicToggle.setAttribute('aria-label', 'Play music');

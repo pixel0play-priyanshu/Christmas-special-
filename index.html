@@ -139,22 +139,18 @@
       </div>
     </section>
 
-    <nav class="slide-nav" aria-label="Slideshow navigation">
-      <button id="prevBtn" aria-label="Previous slide" disabled>←</button>
-      <div class="dots" id="dots">
-        <button class="dot active" aria-label="Go to slide 1"></button>
-        <button class="dot" aria-label="Go to slide 2"></button>
-        <button class="dot" aria-label="Go to slide 3"></button>
-        <button class="dot" aria-label="Go to slide 4"></button>
-        <button class="dot" aria-label="Go to slide 5"></button>
-      </div>
-      <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
-      <button id="nextBtn" aria-label="Next slide">→</button>
+    <nav class="chapter-controls" aria-label="Scene navigation">
+      <button class="chapter-arrow chapter-previous" id="prevBtn" aria-label="Previous scene" disabled>
+        <span aria-hidden="true">←</span><span class="sr-only">Previous scene</span>
+      </button>
+      <button class="chapter-arrow chapter-next" id="nextBtn" aria-label="Next scene">
+        <span aria-hidden="true">→</span><span class="sr-only">Next scene</span>
+      </button>
     </nav>
   </main>
 
   <footer><span>Made with a little extra magic</span><i aria-hidden="true"></i><span>Priyanshu</span></footer>
-  <audio id="bgMusic" src="assets/snowman.mp3" preload="auto" autoplay loop></audio>
+  <audio id="bgMusic" src="assets/music.snowman.mp3" preload="auto" autoplay loop></audio>
 
   <script src="script.js"></script>
 </body>
