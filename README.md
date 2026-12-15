@@ -1,6 +1,6 @@
 # A Little December Magic
 
-A lightweight, mobile-friendly Christmas + New Year greeting slideshow made with HTML, CSS and JavaScript.
+A cinematic, mobile-friendly 3D WebGL Christmas + New Year greeting slideshow made with HTML, CSS, Three.js, and GSAP.
 
 ## Personalize a link
 After publishing to GitHub Pages, share a link like:
@@ -26,7 +26,7 @@ The song is not included in this project.
 6. Wait for the Pages URL to appear.
 
 ## Notes
-- GSAP is loaded from a CDN for smooth 3D slide transitions. If it is unavailable, a simpler fallback still works.
+- **Three.js (r128)** and **GSAP** are loaded from cdnjs for real-time 3D dioramas, depth-of-field snow shaders, 3D fireworks, and smooth transitions. A graceful fallback orb is included if WebGL or the CDN is unavailable.
+- All 3D sculptures (crystal snow globe, tree & gifts, wax-sealed letter, extruded 2027, and celestial armillary orb) are generated procedurally in code—no large 3D model downloads are required.
 - Google Fonts are loaded online; system fallbacks are included.
-- The visuals are CSS-built, so no large 3D model downloads are required.
 - Test the published link on a phone before sharing.
