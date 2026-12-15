@@ -5,6 +5,8 @@
 const slides = [...document.querySelectorAll('.slide')];
 const dots = [...document.querySelectorAll('.dot')];
 const currentNo = document.getElementById('currentNo');
+const sceneCounter = document.querySelector('.scene-counter');
+const progressFill = document.getElementById('progressFill');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const music = document.getElementById('bgMusic');
@@ -45,6 +47,8 @@ function showSlide(next, direction = 1) {
 
   setTheme(current);
   currentNo.textContent = String(current + 1).padStart(2, '0');
+  sceneCounter.setAttribute('aria-label', `Slide ${current + 1} of ${slides.length}`);
+  progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
   dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
   prevBtn.disabled = current === 0;
   nextBtn.disabled = current === slides.length - 1;
@@ -56,39 +60,41 @@ function showSlide(next, direction = 1) {
     const inTargets = incoming.querySelectorAll('.eyebrow, h1, h2, .lead, .message, .signature, .primary-btn, .text-btn');
 
     gsap.killTweensOf([old, incoming, ...outTargets, ...inTargets]);
-    gsap.set(incoming, { autoAlpha: 1, x: direction * 45, y: 0, z: 0, scale: 1 });
-    gsap.set(inTargets, { y: 22, opacity: 0, filter: 'blur(6px)' });
+    gsap.set(incoming, { autoAlpha: 1, x: direction * 54, y: 0, z: 0, scale: 0.985 });
+    gsap.set(inTargets, { y: 24, opacity: 0, filter: 'blur(8px)' });
 
-    gsap.to(old, {
-      autoAlpha: 0,
-      x: direction * -45,
-      duration: 0.52,
-      ease: 'power3.inOut',
-      onComplete: () => old.classList.remove('active')
-    });
-
-    gsap.to(incoming, {
-      x: 0,
-      duration: 0.78,
-      ease: 'power3.out',
+    gsap.timeline({
+      defaults: { overwrite: 'auto' },
       onComplete: () => {
         incoming.classList.add('active');
         gsap.set(incoming, { clearProps: 'transform' });
         if (stage3D) stage3D.syncAnchor();
         busy = false;
       }
-    });
-
-    gsap.to(inTargets, {
-      y: 0,
-      opacity: 1,
-      filter: 'blur(0px)',
-      duration: 0.72,
-      stagger: 0.065,
-      delay: 0.16,
-      ease: 'power3.out',
-      clearProps: 'filter'
-    });
+    })
+      .to(old, {
+        autoAlpha: 0,
+        x: direction * -54,
+        scale: 0.985,
+        duration: 0.56,
+        ease: 'power3.inOut',
+        onComplete: () => old.classList.remove('active')
+      }, 0)
+      .to(incoming, {
+        x: 0,
+        scale: 1,
+        duration: 0.88,
+        ease: 'power4.out'
+      }, 0.04)
+      .to(inTargets, {
+        y: 0,
+        opacity: 1,
+        filter: 'blur(0px)',
+        duration: 0.76,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'filter'
+      }, 0.14);
   } else {
     old.classList.remove('active');
     incoming.classList.add('active');
@@ -177,7 +183,8 @@ function init3DStage() {
     return null;
   }
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const getPixelRatio = () => Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
+  const dpr = getPixelRatio();
   renderer.setPixelRatio(dpr);
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -910,7 +917,8 @@ function init3DStage() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
-    snowUniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(getPixelRatio());
+    snowUniforms.uPixelRatio.value = getPixelRatio();
     syncAnchor();
   });
 
@@ -926,7 +934,7 @@ function init3DStage() {
     new THREE.Color(0xffffff)
   ];
   window.addEventListener('pointerdown', e => {
-    if (e.target.closest('button')) return;
+    if (reducedMotion || e.target.closest('button')) return;
     const ndcX = (e.clientX / window.innerWidth) * 2 - 1;
     const ndcY = -(e.clientY / window.innerHeight) * 2 + 1;
     const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -986,10 +994,16 @@ function init3DStage() {
     }
   }
 
-  const clock = new THREE.Clock();
+  let elapsed = 0;
+  let lastFrameTime = performance.now();
+  let animationFrame = 0;
   function animate() {
-    requestAnimationFrame(animate);
-    const t = reducedMotion ? 0 : clock.getElapsedTime();
+    animationFrame = requestAnimationFrame(animate);
+    const now = performance.now();
+    const delta = Math.min((now - lastFrameTime) / 1000, 0.05);
+    lastFrameTime = now;
+    if (!reducedMotion) elapsed += delta;
+    const t = elapsed;
     snowUniforms.uTime.value = t;
     pointer.x += (pointer.targetX - pointer.x) * 0.06;
     pointer.y += (pointer.targetY - pointer.y) * 0.06;
@@ -1000,7 +1014,7 @@ function init3DStage() {
     anchorGroup.rotation.x = pointer.y * 0.14;
 
     dioramas.forEach((d, idx) => {
-      if (d.visible && d.userData.update) d.userData.update(t, idx === current);
+      if (!reducedMotion && d.visible && d.userData.update) d.userData.update(t, idx === current);
     });
 
     const sAttr = sparkGeo.attributes.position;
@@ -1024,9 +1038,35 @@ function init3DStage() {
     cAttr.needsUpdate = true;
     renderer.render(scene, camera);
   }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    } else if (!animationFrame) {
+      lastFrameTime = performance.now();
+      animate();
+    }
+  });
   animate();
 
   return { setTheme: set3DTheme, transitionTo, syncAnchor };
 }
 
 stage3D = init3DStage();
+
+if (window.gsap && !reducedMotion) {
+  const firstCopy = document.querySelector('.slide.active .slide-copy');
+  gsap.fromTo(firstCopy.children,
+    { y: 24, autoAlpha: 0, filter: 'blur(9px)' },
+    {
+      y: 0,
+      autoAlpha: 1,
+      filter: 'blur(0px)',
+      duration: 0.9,
+      stagger: 0.11,
+      delay: 0.18,
+      ease: 'power3.out',
+      clearProps: 'filter,transform'
+    }
+  );
+}

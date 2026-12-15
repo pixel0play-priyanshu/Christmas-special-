@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#140b15" />
   <title>A Little December Magic</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -26,8 +27,11 @@
 
   <header class="topbar">
     <div class="brand">
-      <span class="brand-star">✦</span>
-      <span>a little december magic</span>
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-copy">
+        <span class="brand-name">a little december magic</span>
+        <span class="brand-note">An interactive holiday greeting</span>
+      </span>
     </div>
     <button class="music-control" id="musicToggle" aria-label="Play music">
       <span class="music-icon">♫</span>
@@ -37,10 +41,11 @@
   </header>
 
   <main class="stage">
-    <div class="scene-counter" aria-live="polite">
-      <span id="currentNo">01</span>
-      <span class="counter-line"></span>
-      <span>05</span>
+    <div class="scene-counter" aria-live="polite" aria-label="Slide 1 of 5">
+      <span class="counter-current" id="currentNo">01</span>
+      <span class="counter-divider"></span>
+      <span class="counter-total">05</span>
+      <span class="counter-label">Scenes</span>
     </div>
 
     <section class="slide active" data-theme="christmas" aria-label="Welcome">
@@ -103,11 +108,12 @@
         <button class="dot" aria-label="Go to slide 4"></button>
         <button class="dot" aria-label="Go to slide 5"></button>
       </div>
+      <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
       <button id="nextBtn" aria-label="Next slide">→</button>
     </nav>
   </main>
 
-  <footer>MADE WITH A LITTLE EXTRA MAGIC · PRIYANSHU</footer>
+  <footer><span>Made with a little extra magic</span><i aria-hidden="true"></i><span>Priyanshu</span></footer>
   <audio id="bgMusic" src="assets/snowman.mp3" preload="none" loop></audio>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
