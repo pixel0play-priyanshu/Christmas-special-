@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8eaf0" />
+  <title>A Little December Magic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="snow-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-star">✦</span> a little december magic</div>
+    <button class="music-control" id="musicToggle" aria-label="Play music">
+      <span class="music-icon">♫</span><span id="musicLabel">Play music</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <div class="scene-counter"><span id="currentNo">01</span><span class="counter-line"></span><span>05</span></div>
+
+    <section class="slide active" data-theme="christmas" aria-label="Welcome">
+      <div class="hero-art globe-art" aria-hidden="true">
+        <div class="globe-halo"></div>
+        <div class="snowglobe">
+          <div class="globe-shine"></div>
+          <div class="mini-moon"></div>
+          <div class="mini-tree tree-a">▲</div><div class="mini-tree tree-b">▲</div>
+          <div class="mini-house"><span></span></div>
+          <div class="globe-snow"></div>
+          <div class="globe-base"><i></i><i></i><i></i></div>
+        </div>
+        <span class="orbit orbit-one">✦</span><span class="orbit orbit-two">✧</span><span class="orbit orbit-three">✦</span>
+      </div>
+      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <h1>Hey, <em id="friendName">you</em>.</h1>
+      <p class="lead">I made a little corner of the internet<br class="desktop-break"> to send some December magic your way.</p>
+      <button class="primary-btn next-btn">Step inside <span>↗</span></button>
+    </section>
+
+    <section class="slide" data-theme="christmas" aria-label="Christmas wishes">
+      <div class="hero-art tree-art" aria-hidden="true">
+        <div class="tree-glow"></div>
+        <div class="christmas-tree"><div class="tree-layer l1"></div><div class="tree-layer l2"></div><div class="tree-layer l3"></div><div class="tree-trunk"></div><div class="tree-star">✦</div>
+          <i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i><i class="ornament o4"></i><i class="ornament o5"></i>
+        </div>
+        <div class="gift gift-one"></div><div class="gift gift-two"></div>
+      </div>
+      <p class="eyebrow">A SEASON FULL OF WONDER</p>
+      <h2>Merry Christmas<span class="pink-dot">.</span></h2>
+      <p class="message">I hope this Christmas brings you the kind of happiness that stays long after the decorations come down. May you find warmth in little things, laughter in unexpected moments, and magic in the ordinary.</p>
+      <button class="text-btn next-btn">There's one more thing <span>→</span></button>
+    </section>
+
+    <section class="slide" data-theme="christmas" aria-label="A little personal note">
+      <div class="hero-art letter-art" aria-hidden="true">
+        <div class="sparkle s1">✧</div><div class="sparkle s2">✦</div><div class="sparkle s3">✧</div>
+        <div class="envelope"><div class="envelope-back"></div><div class="letter"><span class="letter-heart">♡</span><span class="letter-lines"></span><span class="letter-lines short"></span><span class="letter-lines"></span></div><div class="envelope-flap"></div><div class="seal">♡</div></div>
+      </div>
+      <p class="eyebrow">BEFORE THE YEAR ENDS</p>
+      <h2>Just a little note<span class="pink-dot">.</span></h2>
+      <p class="message">I'm glad our paths crossed. You might not realise it, but your presence can make a difference in someone's day. I hope life reminds you of how special that is — not just today, but in all the little moments ahead.</p>
+      <button class="text-btn next-btn">Let's welcome a new year <span>→</span></button>
+    </section>
+
+    <section class="slide" data-theme="newyear" aria-label="New Year wishes">
+      <div class="hero-art fireworks-art" aria-hidden="true">
+        <div class="firework fw-one"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="firework fw-two"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="year-3d">2027</div><div class="starfield">✦　·　✧　·　✦　·　✧</div>
+      </div>
+      <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+      <h2>Hello, 2027<span class="pink-dot">.</span></h2>
+      <p class="message">Here's to fresh beginnings, beautiful surprises, dreams finding their way to reality, and days that give you every reason to smile. I hope this year is gentle with you and generous with happiness.</p>
+      <button class="text-btn next-btn">One last wish <span>→</span></button>
+    </section>
+
+    <section class="slide" data-theme="newyear" aria-label="Final wishes">
+      <div class="hero-art finale-art" aria-hidden="true">
+        <div class="finale-orb"></div><div class="finale-star fs1">✦</div><div class="finale-star fs2">✧</div><div class="finale-star fs3">✦</div><div class="finale-star fs4">✧</div>
+        <div class="ribbon">WITH WARM WISHES</div>
+      </div>
+      <p class="eyebrow">A LITTLE WISH, FROM ME TO YOU</p>
+      <h2>Keep shining<span class="pink-dot">.</span></h2>
+      <p class="message">Take care of yourself, keep that beautiful spirit alive, and never stop looking forward to the little wonders life has waiting for you.</p>
+      <p class="signature">With warm wishes,<br><strong>Priyanshu <span>♡</span></strong></p>
+      <button class="primary-btn replay-btn">Experience it again <span>↻</span></button>
+    </section>
+
+    <nav class="slide-nav" aria-label="Slideshow navigation">
+      <button id="prevBtn" aria-label="Previous slide" disabled>←</button>
+      <div class="dots" id="dots"><button class="dot active" aria-label="Go to slide 1"></button><button class="dot" aria-label="Go to slide 2"></button><button class="dot" aria-label="Go to slide 3"></button><button class="dot" aria-label="Go to slide 4"></button><button class="dot" aria-label="Go to slide 5"></button></div>
+      <button id="nextBtn" aria-label="Next slide">→</button>
+    </nav>
+  </main>
+
+  <footer>MADE WITH A LITTLE EXTRA MAGIC · PRIYANSHU</footer>
+  <audio id="bgMusic" src="assets/snowman.mp3" preload="none" loop></audio>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
