@@ -6,6 +6,7 @@ const sceneCounter = document.querySelector('.scene-counter');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 const music = document.getElementById('bgMusic');
+music.volume = 0.4;
 const musicToggle = document.getElementById('musicToggle');
 const musicLabel = document.getElementById('musicLabel');
 const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -132,11 +133,13 @@ function setMusicState(state) {
     musicLabel.textContent = 'Tap for music';
     musicToggle.setAttribute('aria-label', 'Play music');
   } else if (state === 'missing') {
-    musicLabel.textContent = 'Add song file';
-    musicToggle.setAttribute('aria-label', 'Add the song file to enable music');
-    musicToggle.title = 'Add an authorized MP3 at assets/music.snowman.mp3';
+    musicLabel.textContent = 'Song unavailable';
+    musicToggle.disabled = true;
+    musicToggle.setAttribute('aria-label', 'Music unavailable: audio file not found');
+    musicToggle.title = 'The audio file is missing: assets/music.snowman.mp3';
   } else {
     musicLabel.textContent = 'Play music';
+    musicToggle.disabled = false;
     musicToggle.setAttribute('aria-label', 'Play music');
     musicToggle.removeAttribute('title');
   }
