@@ -136,7 +136,7 @@ function setMusicState(state) {
     musicLabel.textContent = 'Song unavailable';
     musicToggle.disabled = true;
     musicToggle.setAttribute('aria-label', 'Music unavailable: audio file not found');
-    musicToggle.title = 'The audio file is missing: assets/music.snowman.mp3';
+    musicToggle.title = 'The audio file is missing: assets/snowman.mp3';
   } else {
     musicLabel.textContent = 'Play music';
     musicToggle.disabled = false;

@@ -13,7 +13,7 @@ The separate edits-branch preview is available at `https://pixel0play-priyanshu.
 
 ## Add Snowman
 1. Obtain your own authorized copy of the song.
-2. Save it as `assets/music.snowman.mp3`.
+2. Upload it to `assets/snowman.mp3` (use the lowercase `.mp3` extension).
 3. Playback is set to 40% volume. The page attempts autoplay when opened, but browsers may block audible autoplay until the visitor interacts; the music button and first gesture retry playback. The page respects the device's mute and volume settings.
 
 The song is not included in this project.
