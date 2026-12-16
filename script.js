@@ -41,8 +41,8 @@ function updateScene(index, animate = true, updateHistory = true) {
     slide.classList.toggle('is-entering', i === current && animate && !reducedMotion);
   });
   document.body.dataset.scene = sceneSlugs[current];
-  document.body.classList.toggle('newyear', current >= 3);
-  if (themeMeta) themeMeta.content = current >= 3 ? '#09111a' : '#10251e';
+  document.body.classList.toggle('newyear', current >= 4);
+  if (themeMeta) themeMeta.content = current >= 4 ? '#09111a' : '#10251e';
   document.title = `${slides[current].querySelector('h1, h2').textContent.trim()} | A Little December Magic`;
   syncSceneChrome();
 
@@ -75,7 +75,7 @@ function syncSceneChrome() {
 
 syncSceneChrome();
 document.body.dataset.scene = sceneSlugs[current];
-document.body.classList.toggle('newyear', current >= 3);
+document.body.classList.toggle('newyear', current >= 4);
 
 function goTo(index) {
   if (index !== current) updateScene(index);

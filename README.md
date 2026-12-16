@@ -7,7 +7,7 @@ After publishing to GitHub Pages, share the welcome page or link directly to a c
 
 `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/?to=Riya`
 
-`?scene=christmas`, `?scene=letter`, `?scene=new-year`, and `?scene=finale` open the other chapters. Add `&to=Riya` to personalize any link. Chapter navigation updates in place, so the music continues between scenes.
+`?scene=christmas`, `?scene=letter`, `?scene=message`, `?scene=new-year`, and `?scene=finale` open the other chapters. Add `&to=Riya` to personalize any link. Chapter navigation updates in place, so the music continues between scenes.
 
 The separate edits-branch preview is available at `https://pixel0play-priyanshu.github.io/Christmas-special-/priyanshu-edits/`.
 
