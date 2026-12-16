@@ -133,11 +133,9 @@ function setMusicState(state) {
     musicLabel.textContent = 'Tap for music';
     musicToggle.setAttribute('aria-label', 'Play music');
   } else if (state === 'missing') {
-    musicLabel.textContent = 'Song unavailable';
-    musicToggle.disabled = true;
-    musicToggle.setAttribute('aria-label', 'Music unavailable: audio file not found');
-    musicToggle.title = 'The audio file is missing: assets/music.snowman.mp3';
+    musicToggle.hidden = true;
   } else {
+    musicToggle.hidden = false;
     musicLabel.textContent = 'Play music';
     musicToggle.disabled = false;
     musicToggle.setAttribute('aria-label', 'Play music');
@@ -152,7 +150,7 @@ async function attemptAutoplay() {
     autoplayBlocked = false;
     setMusicState('playing');
   } catch (error) {
-    if (music.error) {
+    if (audioUnavailable || music.error) {
       audioUnavailable = true;
       setMusicState('missing');
     } else if (error.name === 'NotAllowedError') {
