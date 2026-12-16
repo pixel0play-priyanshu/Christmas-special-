@@ -1,18 +1,19 @@
 # A Little December Magic
 
-A mobile-friendly Christmas + New Year greeting told through lightweight, layered CSS paper-cut illustrations. Each chapter has its own shareable link; the 2D layers use shadows, perspective, and gentle motion for depth without WebGL.
+A lightweight, mobile-friendly Christmas + New Year greeting slideshow made with HTML, CSS and JavaScript.
 
 ## Personalize a link
-After publishing to GitHub Pages, share the welcome page or link directly to a chapter:
+After publishing to GitHub Pages, share a link like:
 
 `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/?to=Riya`
 
-`?scene=christmas`, `?scene=letter`, `?scene=new-year`, and `?scene=finale` open the other chapters. Add `&to=Riya` to personalize any link. Chapter navigation updates in place, so the music continues between scenes.
+The name in the opening slide changes automatically. The wishes remain universal and warm.
 
 ## Add Snowman
 1. Obtain your own authorized copy of the song.
-2. Upload it to the repository's root `assets/snowman.mp3` folder (use the lowercase `.mp3` extension). The preview shares that audio file.
-3. Playback is set to 40% volume. The page attempts autoplay when opened, but browsers may block audible autoplay until the visitor interacts; the music button and first gesture retry playback. The page respects the device's mute and volume settings.
+2. Put the audio file in `assets/`.
+3. Name it `snowman.mp3`.
+4. The music button will play/pause it after the visitor taps it. Browsers generally block autoplay until a user interaction.
 
 The song is not included in this project.
 
@@ -25,6 +26,7 @@ The song is not included in this project.
 6. Wait for the Pages URL to appear.
 
 ## Notes
-- No WebGL or animation library is required. The illustrations are built from CSS layers; snow, lights, and parallax are kept deliberately subtle for phones.
+- GSAP is loaded from a CDN for smooth 3D slide transitions. If it is unavailable, a simpler fallback still works.
 - Google Fonts are loaded online; system fallbacks are included.
+- The visuals are CSS-built, so no large 3D model downloads are required.
 - Test the published link on a phone before sharing.
