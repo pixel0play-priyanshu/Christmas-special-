@@ -1,6 +1,6 @@
-# A Little December Magic
+# Christmas Greetings
 
-A mobile-friendly Christmas + New Year greeting told through lightweight, layered CSS paper-cut illustrations. Each chapter has its own shareable link; the 2D layers use shadows, perspective, and gentle motion for depth without WebGL.
+A casual, mobile-friendly Christmas + New Year greeting for friends, new acquaintances, and anyone who could use a friendly holiday hello, told through lightweight, layered CSS paper-cut illustrations. Each chapter has its own shareable link; the 2D layers use shadows, perspective, and gentle motion for depth without WebGL.
 
 ## Personalize a link
 After publishing to GitHub Pages, share the welcome page or link directly to a chapter:

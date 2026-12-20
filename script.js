@@ -1,4 +1,4 @@
-/* A Little December Magic — lightweight paper-cut scenes */
+/* Christmas Greetings — lightweight paper-cut scenes */
 const slides = [...document.querySelectorAll('.slide')];
 const sceneSlugs = slides.map(slide => slide.dataset.scene);
 const currentNo = document.getElementById('currentNo');
@@ -43,7 +43,7 @@ function updateScene(index, animate = true, updateHistory = true) {
   document.body.dataset.scene = sceneSlugs[current];
   document.body.classList.toggle('newyear', current >= 4);
   if (themeMeta) themeMeta.content = current >= 4 ? '#09111a' : '#10251e';
-  document.title = `${slides[current].querySelector('h1, h2').textContent.trim()} | A Little December Magic`;
+  document.title = `${slides[current].querySelector('h1, h2').textContent.trim()} | Christmas Greetings`;
   syncSceneChrome();
 
   if (updateHistory) {
@@ -66,7 +66,7 @@ function updateScene(index, animate = true, updateHistory = true) {
 
 function syncSceneChrome() {
   const heading = slides[current].querySelector('h1, h2').textContent.trim();
-  document.title = `${heading} | A Little December Magic`;
+  document.title = `${heading} | Christmas Greetings`;
   currentNo.textContent = String(current + 1).padStart(2, '0');
   sceneCounter.setAttribute('aria-label', `Scene ${current + 1} of ${slides.length}`);
   prevBtn.disabled = current === 0;
