@@ -24,6 +24,14 @@ if (recipient && friendName) {
   if (safeName) friendName.textContent = safeName;
 }
 
+const sender = params.get('from') || params.get('sender');
+if (sender) {
+  const safeSender = sender.trim().slice(0, 32);
+  if (safeSender) {
+    document.querySelectorAll('.senderName').forEach(el => { el.textContent = safeSender; });
+  }
+}
+
 slides.forEach((slide, index) => slide.classList.toggle('active', index === current));
 
 function updateScene(index, animate = true, updateHistory = true) {

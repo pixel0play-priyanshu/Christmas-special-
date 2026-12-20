@@ -5,9 +5,9 @@ A casual, mobile-friendly Christmas + New Year greeting for friends, new acquain
 ## Personalize a link
 After publishing to GitHub Pages, share the welcome page or link directly to a chapter:
 
-`https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/?to=Riya`
+`https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/?to=Riya&from=Priyanshu`
 
-`?scene=christmas`, `?scene=letter`, `?scene=message`, `?scene=new-year`, and `?scene=finale` open the other chapters. Add `&to=Riya` to personalize any link. Chapter navigation updates in place, so the music continues between scenes.
+`?scene=christmas`, `?scene=letter`, `?scene=message`, `?scene=new-year`, and `?scene=finale` open the other chapters. Add `&to=Riya` to personalize the recipient and `&from=Priyanshu` (or `&sender=Priyanshu`) to personalize the sender sign-off on any link. Chapter navigation updates in place, so the music continues between scenes.
 
 The separate edits-branch preview is available at `https://pixel0play-priyanshu.github.io/Christmas-special-/priyanshu-edits/`.
 
