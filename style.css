@@ -2065,17 +2065,14 @@ body.leaving .stage {
 
 .made-by-priyanshu {
   position: fixed;
-  right: max(12px, env(safe-area-inset-right));
-  bottom: max(12px, env(safe-area-inset-bottom));
-  z-index: 9999;
-  padding: 6px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
-  background: rgba(20, 12, 24, 0.28);
-  color: rgba(255, 255, 255, 0.78);
-  font: 500 11px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  letter-spacing: 0.04em;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 1;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.42);
+  font: italic 500 15px/1.2 "Segoe Script", "Brush Script MT", cursive;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
   pointer-events: none;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
