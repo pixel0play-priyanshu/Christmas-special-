@@ -2066,7 +2066,7 @@ body.leaving .stage {
 .made-by-priyanshu {
   position: fixed;
   left: 50%;
-  bottom: max(10px, env(safe-area-inset-bottom));
+  bottom: max(42px, calc(env(safe-area-inset-bottom) + 32px));
   z-index: 1;
   transform: translateX(-50%);
   color: rgba(255, 255, 255, 0.42);
