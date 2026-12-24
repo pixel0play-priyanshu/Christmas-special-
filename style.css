@@ -2076,16 +2076,3 @@ body.leaving .stage {
   pointer-events: none;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
-
-/* Floating 3D-style love hearts, matching the tree/globe scene art */
-.love-hearts{position:absolute;inset:0;pointer-events:none;z-index:2;perspective:700px}
-.love-hearts .heart{position:absolute;width:34px;height:34px;transform-style:preserve-3d;animation:heartFloat 5s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.love-hearts .heart::before,.love-hearts .heart::after{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 32% 28%,#ffd7e6 0,#ff7aa8 38%,#e11d63 72%,#9f1239 100%)}
-.love-hearts .heart::before{transform:rotate(-45deg) translate(-8px,-2px) rotateY(18deg)}
-.love-hearts .heart::after{transform:rotate(45deg) translate(8px,-2px) rotateY(-18deg)}
-.love-hearts .h1{left:12%;top:18%}.love-hearts .h2{right:13%;top:22%;width:24px;height:24px;animation-delay:-1.4s}
-.love-hearts .h3{left:18%;bottom:24%;width:20px;height:20px;animation-delay:-2.6s}
-.love-hearts .h4{right:18%;bottom:30%;width:40px;height:40px;animation-delay:-.8s}
-.love-hearts .h5{left:46%;top:10%;width:16px;height:16px;animation-delay:-3.4s}
-@keyframes heartFloat{0%,100%{transform:translateY(0) rotateY(-14deg) rotateZ(-4deg)}50%{transform:translateY(-18px) rotateY(16deg) rotateZ(5deg)}}
-@media(max-width:640px){.love-hearts .heart{scale:.72}}
